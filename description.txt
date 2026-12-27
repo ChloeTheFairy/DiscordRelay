@@ -1,4 +1,4 @@
-A lightweight discord Terraria relay based using Discord.Net.
+A lightweight discord Terraria relay using Discord.Net.
 
 Setup:
 1. Goto https://discord.com/developers/applications and create a new application.
