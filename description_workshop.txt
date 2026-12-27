@@ -10,7 +10,7 @@ Setup:
 7. Copy the generate URL and open it.
 8. Add the bot to the server you want it to be in.
 9. In the server copy the channel's ID (right click Copy Channel ID, if that does not show up open settings, scroll down to Developer Mode and enable it).
-10. Now in tModLoader set the bot's token and channel ID in the mod's configuration.
+10. Now in tModLoader set the bot's token, channel ID and Relay Type in the mod's configuration.
 11. Reload the mod and now it should be set up.
 
 Ported from my client Azalea and from NetCord.
