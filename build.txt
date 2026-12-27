@@ -1,0 +1,8 @@
+displayName = Discord Relay
+author = ChloeUwU
+version = 0.1
+side = NoSync
+includeSource = true
+hideCode = false
+hideResources = false
+dllReferences = Discord.Net.Core,Discord.Net.Rest,Discord.Net.WebSocket,Discord.Net.Dave,System.Linq.AsyncEnumerable

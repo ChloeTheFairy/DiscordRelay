@@ -1,0 +1,52 @@
+RelayConfig: {
+	DisplayName: Discord Relay Config
+
+	RelayType: {
+		Label: Relay Type
+		Tooltip: The environment to run the relay in.
+	}
+
+	BotToken: {
+		Label: Bot Token
+		Tooltip: The discord bot token for the messages to be sent and read with.
+	}
+
+	ChannelID: {
+		Label: Channel ID
+		Tooltip: The channel that messages will be read and sent to.
+	}
+
+	SendWorldMessages: {
+		Label: Send World Messages
+		Tooltip: Sends server started, messages no longer being received and World entered messages.
+	}
+}
+
+RelayType: {
+	Tooltip: ""
+
+	None: {
+		Label: None
+		Tooltip: ""
+	}
+
+	ServerOnly: {
+		Label: Server Only
+		Tooltip: ""
+	}
+
+	SingleplayerOnly: {
+		Label: Singleplayer Only
+		Tooltip: ""
+	}
+
+	ClientOnly: {
+		Label: Client Only
+		Tooltip: ""
+	}
+
+	All: {
+		Label: All
+		Tooltip: ""
+	}
+}

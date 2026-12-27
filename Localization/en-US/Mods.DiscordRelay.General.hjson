@@ -1,0 +1,11 @@
+GenericMessage: **{0}**
+PlayerMessage: > {0}: {1}
+DiscordMessage: "[c/5865f2:Discord] - {0}: {1}"
+DiscordReplyMessage: "[c/5865f2:Discord] - {0} (replying to: {1}): {2}"
+StatusSingleplayer: Running in singleplayer on {0}
+StatusServer: Running on {0} as a server
+StatusMultiplayerClient: Running on {0} as a multiplayer client
+LeftWorld: **World exited, messages will no longer be received.**
+MessageSingleplayer: **Running in singleplayer on {0}**
+MessageServer: **Running on {0} as a server**
+MessageMultiplayerClient: **Running on {0} as a multiplayer client**

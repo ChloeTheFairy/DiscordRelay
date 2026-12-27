@@ -1,0 +1,18 @@
+A lightweight discord Terraria relay based using Discord.Net.
+
+Setup:
+1. Goto https://discord.com/developers/applications and create a new application.
+2. After creating a new bot under its settings go to the Bot category.
+3. Under Token click Reset Token and copy the bot's token.
+4. Under Privileged Gateway Intents enable Message Content Intent.
+5. Goto OAuth2 and scroll down to OAuth2 URL Generator, check the bot checkbox.
+6. Under that check the following for Bot Permissions: Send Messages, Read Message History, Manage Messages and Manage Roles.
+7. Copy the generate URL and open it.
+8. Add the bot to the server you want it to be in.
+9. In the server copy the channel's ID (right click Copy Channel ID, if that does not show up open settings, scroll down to Developer Mode and enable it).
+10. Now in tModLoader set the bot's token and channel ID in the mod's configuration.
+11. Reload the mod and now it should be set up.
+
+Ported from my client Azalea and from NetCord.
+
+Source code is available on Github here: https://github.com/ChloeTheFairy/DiscordRelay or you can extract the mod.
