@@ -13,23 +13,10 @@ namespace DiscordRelay;
 public static class RelayHooks
 {
     // Might still be in the 1.4.5/6 port for backwards compatibility.
-    private static readonly FrozenSet<Color> _eventColors = new Color[] {
-        new(175, 75, 255),
-        new(50, 125, 255),
-        new(255, 25, 25),
-        new(175, 75, 255),
-        Color.Green,
-        Color.Red,
-        Color.Yellow,
-        new(175, 75, 255),
-        new(255, 165, 0),
-        new(250, 250, 0),
-        new(50, 255, 130),
-        new(225, 25, 25),
-        new(115, 194, 147),
-        new(255, 0, 160),
-        new(175, 75, 255),
-        new(255, 0, 160)
+    private static readonly FrozenSet<Color> _blacklistColors = new Color[] {
+        Color.White,
+        new(255, 240, 20), // Housing stuff.
+        new(255, 69, 0) // tModLoader debug messages.
     }.ToFrozenSet();
 
     public static void Load_OnHooks()
@@ -52,8 +39,7 @@ public static class RelayHooks
         if (Main.netMode != NetmodeID.SinglePlayer)
             return;
 
-        Console.WriteLine("Color: " + R + ", " + G + ", " + B);
-        if (_eventColors.Contains(new Color(R, G, B)))
+        if (!_blacklistColors.Contains(new Color(R, G, B)))
             DiscordRelay.AddMessage(-1, newText);
 
         orig.Invoke(newText, R, G, B);
