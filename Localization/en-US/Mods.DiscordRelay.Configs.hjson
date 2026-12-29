@@ -20,15 +20,15 @@ RelayConfig: {
 		Label: Send World Messages
 		Tooltip: Sends server started, messages no longer being received and World entered messages.
 	}
+
+	BlacklistedColors: {
+		Label: Blacklisted Colors
+		Tooltip: "A list of colors to not send over the relay.\nClient side only!"
+	}
 }
 
 RelayType: {
 	Tooltip: ""
-
-	None: {
-		Label: None
-		Tooltip: ""
-	}
 
 	ServerOnly: {
 		Label: Server Only

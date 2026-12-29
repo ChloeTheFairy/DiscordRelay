@@ -13,12 +13,7 @@ namespace DiscordRelay;
 // NOTE: This will need changing a bit in the 1.4.5/6 port.
 public static class RelayHooks
 {
-    // Might still be in the 1.4.5/6 port for backwards compatibility.
-    private static readonly FrozenSet<Color> _blacklistColors = new Color[] {
-        Color.White,
-        new(255, 240, 20), // Housing stuff.
-        new(255, 69, 0) // tModLoader debug messages.
-    }.ToFrozenSet();
+    private static bool _sentFromPlayer = false;
 
     public static void Load_OnHooks()
     {
@@ -29,17 +24,20 @@ public static class RelayHooks
 
     private static ChatMessage On_CreateOutgoingMessage(On_ChatCommandProcessor.orig_CreateOutgoingMessage orig, ChatCommandProcessor self, string text)
     {
-        if (!Main.dedServ)
+        if (!Main.dedServ) {
             DiscordRelay.AddMessage(255, text);
+            _sentFromPlayer = true;
+        }
 
         return orig.Invoke(self, text);
     }
 
     private static void On_AddNewMessage(On_RemadeChatMonitor.orig_AddNewMessage orig, RemadeChatMonitor self, string text, Color color, int widthLimitInPixels)
     {
-        if (Main.netMode == NetmodeID.SinglePlayer && !_blacklistColors.Contains(color))
+        if (Main.netMode == NetmodeID.SinglePlayer && !_sentFromPlayer && !DiscordRelay.Config.BlacklistedColors.Contains(color))
             DiscordRelay.AddMessage(-1, text);
 
+        _sentFromPlayer = false;
         orig.Invoke(self, text, color, widthLimitInPixels);
     }
 

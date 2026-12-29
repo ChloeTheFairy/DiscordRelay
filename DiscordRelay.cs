@@ -26,14 +26,16 @@ public partial class DiscordRelay : Mod
 
     public static DiscordSocketClient Client;
     public static IMessageChannel Channel;
+    public static bool NeedsWaiting = false;
     public static bool BotLoaded = false;
 
     private static SocketGuild _guild;
     private static readonly Dictionary<ulong, string> _userLookup = [];
+    public static RelayConfig Config;
 
     private static bool ShouldRun()
     {
-        return RelayConfig.i.RelayType switch {
+        return Config.RelayType switch {
             RelayType.ServerOnly => Main.dedServ,
             RelayType.SingleplayerOnly => Main.netMode == NetmodeID.SinglePlayer && !Main.gameMenu,
             RelayType.ClientOnly => !Main.dedServ && !Main.gameMenu,
@@ -44,7 +46,8 @@ public partial class DiscordRelay : Mod
 
     public override void Load()
     {
-        if ((RelayConfig.i.RelayType == RelayType.ServerOnly && !Main.dedServ) || (RelayConfig.i.RelayType == RelayType.ClientOnly && Main.dedServ))
+        Config = ModContent.GetInstance<RelayConfig>();
+        if ((Config.RelayType == RelayType.ServerOnly && !Main.dedServ) || (Config.RelayType == RelayType.ClientOnly && Main.dedServ))
             return;
 
         RelayHooks.Load_OnHooks();
@@ -54,12 +57,13 @@ public partial class DiscordRelay : Mod
         Client.Ready += async () =>
         {
             await Client.SetStatusAsync(Discord.UserStatus.Idle);
+            NeedsWaiting = false;
             BotLoaded = true;
             await UpdateChannel();
         };
         Client.MessageReceived += async args =>
         {
-            if (Channel.Id != RelayConfig.i.ChannelID)
+            if (Channel.Id != Config.ChannelID)
                 await UpdateChannel();
 
             if (args.Channel.Id == Channel.Id && !args.Author.IsBot && ShouldRun()) {
@@ -90,16 +94,18 @@ public partial class DiscordRelay : Mod
     public override void Unload()
     {
         Client?.Dispose();
+        BotLoaded = false;
     }
 
     private async static void DiscordBotLoop()
     {
-        await Client.LoginAsync(TokenType.Bot, RelayConfig.i.BotToken);
+        await Client.LoginAsync(TokenType.Bot, Config.BotToken);
         await Client.StartAsync();
         Client.Disconnected += async args =>
         {
-            if (!BotLoaded) {
-                BotLoaded = true;
+            BotLoaded = false;
+            if (NeedsWaiting) {
+                NeedsWaiting = false;
                 return;
             }
         };
@@ -108,7 +114,7 @@ public partial class DiscordRelay : Mod
 
     private async Task UpdateChannel()
     {
-        var channel = await Client.GetChannelAsync(RelayConfig.i.ChannelID);
+        var channel = await Client.GetChannelAsync(Config.ChannelID);
         if (channel is IMessageChannel messageChannel)
             Channel = messageChannel;
     }

@@ -18,14 +18,14 @@ public class RelaySystem : ModSystem
         // Evil, I'm sorry.
         // Have a 15 second stopwatch to prevent freezing.
         var sw = Stopwatch.StartNew();
-        while (!DiscordRelay.BotLoaded && sw.ElapsedMilliseconds < 15000) {
+        while (DiscordRelay.NeedsWaiting && sw.ElapsedMilliseconds < 15000) {
             Thread.Sleep(1);
         }
     }
     
     public override void OnWorldLoad()
     {
-        if (DiscordRelay.Client == null)
+        if (DiscordRelay.Client == null || !DiscordRelay.BotLoaded)
             return;
 
         string type;
@@ -38,18 +38,18 @@ public class RelaySystem : ModSystem
         
         DiscordRelay.Client.SetStatusAsync(Discord.UserStatus.Online);
         DiscordRelay.Client.SetActivityAsync(new CustomStatusGame(RelayHelper.GetTextValue("General.Status" + type, [Main.worldName])));
-        if (RelayConfig.i.SendWorldMessages)
+        if (DiscordRelay.Config.SendWorldMessages)
             DiscordRelay.Channel.SendMessageAsync(RelayHelper.GetTextValue("General.Message" + type, [Main.worldName]));
     }
 
     public override void OnWorldUnload()
     {
-        if (DiscordRelay.Client == null)
+        if (DiscordRelay.Client == null || !DiscordRelay.BotLoaded)
             return;
 
         DiscordRelay.Client.SetStatusAsync(Discord.UserStatus.Idle);
         DiscordRelay.Client.SetActivityAsync(new CustomStatusGame(""));
-        if (RelayConfig.i.SendWorldMessages)
+        if (DiscordRelay.Config.SendWorldMessages)
             DiscordRelay.Channel.SendMessageAsync(RelayHelper.GetTextValue("General.LeftWorld"));
     }
 }
