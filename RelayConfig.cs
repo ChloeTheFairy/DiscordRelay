@@ -15,7 +15,7 @@ public class RelayConfig : ModConfig
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     [ReloadRequired]
-    [DefaultValue(DiscordRelay.RelayType.None)]
+    [DefaultValue(DiscordRelay.RelayType.All)]
     public DiscordRelay.RelayType RelayType;
     
     [ReloadRequired]
