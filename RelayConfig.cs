@@ -21,7 +21,6 @@ public class RelayConfig : ModConfig
     [ReloadRequired]
     public string BotToken;
 
-    [ReloadRequired]
     public ulong ChannelID;
 
     [DefaultValue(true)]

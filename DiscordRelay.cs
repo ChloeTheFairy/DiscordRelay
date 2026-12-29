@@ -55,12 +55,13 @@ public partial class DiscordRelay : Mod
         {
             await Client.SetStatusAsync(Discord.UserStatus.Idle);
             BotLoaded = true;
-            var channel = await Client.GetChannelAsync(RelayConfig.i.ChannelID);
-            if (channel is IMessageChannel messageChannel)
-                Channel = messageChannel;
+            await UpdateChannel();
         };
         Client.MessageReceived += async args =>
         {
+            if (Channel.Id != RelayConfig.i.ChannelID)
+                await UpdateChannel();
+
             if (args.Channel.Id == Channel.Id && !args.Author.IsBot && ShouldRun()) {
                 if (_guild == null) {
                     var channel = args.Channel as SocketGuildChannel;
@@ -103,6 +104,13 @@ public partial class DiscordRelay : Mod
             }
         };
         await Task.Delay(-1);
+    }
+
+    private async Task UpdateChannel()
+    {
+        var channel = await Client.GetChannelAsync(RelayConfig.i.ChannelID);
+        if (channel is IMessageChannel messageChannel)
+            Channel = messageChannel;
     }
 
     public static void AddMessage(int author, string contents)
