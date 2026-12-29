@@ -31,7 +31,7 @@ RelayConfig: {
 	}
 
 	WorldLoadTime: {
-		Tooltip: "After how many milliseconds will messages start being sent to the relay, 0 to disable."
+		Tooltip: After how many milliseconds will messages start being sent to the relay, 0 to disable.
 		Label: World Load Time
 	}
 }

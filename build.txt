@@ -1,6 +1,7 @@
 displayName = Discord Relay
+buildIgnore = obj/*, Properties/*, bin/*, .git/*, Screenshots/*, .gitignore
 author = ChloeUwU
-version = 0.1.1
+version = 0.1.2
 side = NoSync
 includeSource = true
 hideCode = false
