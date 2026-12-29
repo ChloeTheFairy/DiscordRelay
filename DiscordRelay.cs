@@ -28,6 +28,7 @@ public partial class DiscordRelay : Mod
     public static IMessageChannel Channel;
     public static bool NeedsWaiting = false;
     public static bool BotLoaded = false;
+    public static bool DontSendMessages = false;
 
     private static SocketGuild _guild;
     private static readonly Dictionary<ulong, string> _userLookup = [];
@@ -121,6 +122,9 @@ public partial class DiscordRelay : Mod
 
     public static void AddMessage(int author, string contents)
     {
+        if (DontSendMessages)
+            return;
+
         // Don't send relay messages.
         if (Main.dedServ && author == 255 && contents.StartsWith("[", StringComparison.OrdinalIgnoreCase))
             return;

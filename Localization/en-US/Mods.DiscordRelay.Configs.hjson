@@ -23,7 +23,16 @@ RelayConfig: {
 
 	BlacklistedColors: {
 		Label: Blacklisted Colors
-		Tooltip: "A list of colors to not send over the relay.\nClient side only!"
+		Tooltip:
+			'''
+			A list of colors to not send over the relay.
+			Client side only!
+			'''
+	}
+
+	WorldLoadTime: {
+		Tooltip: "After how many milliseconds will messages start being sent to the relay, 0 to disable."
+		Label: World Load Time
 	}
 }
 

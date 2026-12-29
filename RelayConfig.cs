@@ -26,4 +26,8 @@ public class RelayConfig : ModConfig
         new(255, 240, 20), // Housing stuff.
         new(255, 69, 0) // tModLoader debug messages
     ];
+
+    [DefaultValue(0)]
+    [Range(0, int.MaxValue)]
+    public int WorldLoadTime;
 }
