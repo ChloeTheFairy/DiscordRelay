@@ -18,7 +18,6 @@ public partial class DiscordRelay : Mod
 {
     public enum RelayType
     {
-        None,
         ServerOnly,
         SingleplayerOnly,
         ClientOnly,
@@ -32,11 +31,20 @@ public partial class DiscordRelay : Mod
     private static SocketGuild _guild;
     private static readonly Dictionary<ulong, string> _userLookup = [];
 
-    private static bool ShouldRun => (RelayConfig.i.RelayType == RelayType.SingleplayerOnly && !Main.dedServ && !Main.gameMenu && Main.netMode == NetmodeID.SinglePlayer) || ((RelayConfig.i.RelayType != RelayType.SingleplayerOnly) && ((!Main.dedServ && !Main.gameMenu) || Main.dedServ));
+    private static bool ShouldRun()
+    {
+        return RelayConfig.i.RelayType switch {
+            RelayType.ServerOnly => Main.dedServ,
+            RelayType.SingleplayerOnly => Main.netMode == NetmodeID.SinglePlayer && !Main.gameMenu,
+            RelayType.ClientOnly => !Main.dedServ && !Main.gameMenu,
+            RelayType.All => true,
+			_ => false,
+		};
+    }
 
     public override void Load()
     {
-        if (RelayConfig.i.RelayType == RelayType.None || (RelayConfig.i.RelayType == RelayType.ServerOnly && !Main.dedServ) || (RelayConfig.i.RelayType == RelayType.ClientOnly && Main.dedServ))
+        if ((RelayConfig.i.RelayType == RelayType.ServerOnly && !Main.dedServ) || (RelayConfig.i.RelayType == RelayType.ClientOnly && Main.dedServ))
             return;
 
         RelayHooks.Load_OnHooks();
@@ -53,7 +61,7 @@ public partial class DiscordRelay : Mod
         };
         Client.MessageReceived += async args =>
         {
-            if (args.Channel.Id == Channel.Id && !args.Author.IsBot && ShouldRun) {
+            if (args.Channel.Id == Channel.Id && !args.Author.IsBot && ShouldRun()) {
                 if (_guild == null) {
                     var channel = args.Channel as SocketGuildChannel;
                     _guild = Client.GetGuild(channel.Guild.Id);
