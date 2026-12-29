@@ -15,8 +15,7 @@ public static class RelayHelper
 			ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(message), color);
 		}
 		else
-			// For some reason calling Main.NewText directly doesn't work as a mp client?
-			Main.chatMonitor.NewText(message, color.R, color.G,	color.B);
+			Main.NewText(message, color);
 	}
 
 	public static string GetTextValue(string key, object[] args = null)

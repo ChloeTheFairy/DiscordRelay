@@ -36,10 +36,7 @@ public static class RelayHooks
 
     private static void On_NewText(On_Main.orig_NewText_string_byte_byte_byte orig, string newText, byte R, byte G, byte B)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return;
-
-        if (!_blacklistColors.Contains(new Color(R, G, B)))
+        if (Main.netMode == NetmodeID.SinglePlayer && !_blacklistColors.Contains(new Color(R, G, B)))
             DiscordRelay.AddMessage(-1, newText);
 
         orig.Invoke(newText, R, G, B);
